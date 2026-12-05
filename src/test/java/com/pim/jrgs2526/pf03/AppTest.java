@@ -3,33 +3,31 @@ package com.pim.jrgs2526.pf03;
 
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
+import org.junit.jupiter.params.provider.ValueSource;
 
 /**
  * Unit test for simple App.
  */
 public class AppTest {
-    @Test
-    public void testCalcularAprobado() {
+    @ParameterizedTest
+    @CsvSource({"6,1", "2,-1"})
+    public void testCalcularNota(int nota, int esperado) {
         App main = new App();
-        int resultado = main.calcularNota(6);
-        Assertions.assertEquals(1, resultado);
+        int resultado = main.calcularNota(nota);
+        Assertions.assertEquals(esperado, resultado);
     }
 
-    @Test
-    public void testCalcularSuspenso() {
-        App main = new App();
-        int resultado = main.calcularNota(2);
-        Assertions.assertEquals(-1, resultado);
-    }
-
-    @Test
-    public void testCalcularError() {
+    @ParameterizedTest
+    @ValueSource(ints = {63})
+    public void testCalcularError(int nota) {
         App main = new App();
         try {
-            int resultado = main.calcularNota(63);
+            int resultado = main.calcularNota(nota);
         }
         catch (IllegalArgumentException e) {
-            Assertions.assertEquals("Error al calcular la nota", e.getMessage());
+            Assertions.assertEquals("Error al calcular nota", e.getMessage());
             return;
         }
         Assertions.fail();
